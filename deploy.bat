@@ -1,12 +1,9 @@
 @echo off
-echo [1/4] Downloading IWT_Assignment.zip from GitHub...
-powershell -NoProfile -Command "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/rishigoswami063-stack/iwt-live/main/IWT_Assignment.zip' -OutFile 'C:\iwt.zip'"
+echo [1/4] Downloading updated IWT_Assignment.zip and Kajal_Project.zip...
+powershell -NoProfile -Command "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/rishigoswami063-stack/iwt-live/main/IWT_Assignment.zip' -OutFile 'C:\iwt.zip'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/rishigoswami063-stack/iwt-live/main/Kajal_Project.zip' -OutFile 'C:\kajal.zip'"
 echo [2/4] Extracting into C:\xampp\htdocs\...
-powershell -NoProfile -Command "Expand-Archive -Path 'C:\iwt.zip' -DestinationPath 'C:\xampp\htdocs\' -Force"
+powershell -NoProfile -Command "if (Test-Path 'C:\xampp\htdocs\IWT_Assignment') { Remove-Item 'C:\xampp\htdocs\IWT_Assignment' -Recurse -Force }; if (Test-Path 'C:\xampp\htdocs\Kajal_Project') { Remove-Item 'C:\xampp\htdocs\Kajal_Project' -Recurse -Force }; Expand-Archive -Path 'C:\iwt.zip' -DestinationPath 'C:\xampp\htdocs\' -Force; Expand-Archive -Path 'C:\kajal.zip' -DestinationPath 'C:\xampp\htdocs\' -Force"
 echo [3/4] Setting up EC2 Home Page (index.html)...
 powershell -NoProfile -Command "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/rishigoswami063-stack/iwt-live/main/ec2-home-index.html' -OutFile 'C:\xampp\htdocs\index.html'; if (Test-Path 'C:\xampp\htdocs\index.php') { Remove-Item 'C:\xampp\htdocs\index.php' -Force }"
-echo [4/4] Verifying C:\xampp\htdocs\IWT_Assignment...
-dir C:\xampp\htdocs\IWT_Assignment
-echo.
-echo DONE! Open http://16.171.17.46/ now!
+echo [4/4] Done! Both IWT_Assignment and Kajal_Project are updated at http://16.171.17.46/
 pause
