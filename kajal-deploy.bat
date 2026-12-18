@@ -5,5 +5,5 @@ echo [2/4] Extracting Kajal_Project into C:\xampp\htdocs\...
 powershell -NoProfile -Command "if (Test-Path 'C:\xampp\htdocs\Kajal_Project') { Remove-Item 'C:\xampp\htdocs\Kajal_Project' -Recurse -Force }; Expand-Archive -Path 'C:\kajal.zip' -DestinationPath 'C:\xampp\htdocs\' -Force; if (Test-Path 'C:\xampp\htdocs\index.php') { Remove-Item 'C:\xampp\htdocs\index.php' -Force }"
 echo [3/4] Allowing HTTP Port 80 in Windows Firewall...
 powershell -NoProfile -Command "New-NetFirewallRule -DisplayName 'HTTP80' -Direction Inbound -Protocol TCP -LocalPort 80 -Action Allow -ErrorAction SilentlyContinue | Out-Null"
-echo [4/4] Done! Open http://<KAJAL_PUBLIC_IP>/ now!
+echo [4/4] Done! Open http://16.171.168.148/ now!
 pause
